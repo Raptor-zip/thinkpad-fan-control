@@ -1,0 +1,19 @@
+[Unit]
+Description=ThinkPad thermal fan boost
+After=systemd-modules-load.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/modprobe thinkpad_acpi fan_control=1
+ExecStart=/usr/bin/python3 /usr/local/lib/thinkpad-fan-control/fan-guard.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
